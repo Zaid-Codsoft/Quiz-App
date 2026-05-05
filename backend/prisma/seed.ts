@@ -9,6 +9,137 @@ async function main() {
   await prisma.questionOption.deleteMany();
   await prisma.question.deleteMany();
   await prisma.quiz.deleteMany();
+  await prisma.libraryResource.deleteMany();
+  await prisma.course.deleteMany();
+
+  await prisma.course.createMany({
+    data: [
+      {
+        slug: "cognitive-psychology-101",
+        name: "Cognitive Psychology 101",
+        tagline: "Memory systems, conditioning, and adult learning",
+        description:
+          "Explore foundational cognitive models—from Baddeley–Hitch working memory to conditioning and neuroplasticity—with applied quizzes aligned to your midterm objectives.",
+        outcomes: [
+          "Compare models of working memory and long-term encoding.",
+          "Interpret classical conditioning terminology in novel scenarios.",
+          "Evaluate neuroplasticity claims using evidence-based criteria.",
+        ],
+        orderIndex: 0,
+      },
+      {
+        slug: "advanced-architecture-seminar",
+        name: "Advanced Architecture Seminar",
+        tagline: "Modernism, structure, and spatial clarity",
+        description:
+          "Study canonical principles including pilotis, free façades, and structural rationalism through concise assessments tied to studio discourse.",
+        outcomes: [
+          "Relate Le Corbusier’s Five Points to structural and façade logic.",
+          "Differentiate decorative versus structural expression.",
+          "Explain how frame systems enable open plans.",
+        ],
+        orderIndex: 1,
+      },
+      {
+        slug: "introduction-to-statistics",
+        name: "Introduction to Statistics",
+        tagline: "Probability foundations for quantitative reasoning",
+        description:
+          "Build fluency with discrete probability, core distributions, and normal-model intuition—perfect preparation for probability-focused assessments.",
+        outcomes: [
+          "Compute probabilities for discrete experiments.",
+          "Identify appropriate distribution families for scenarios.",
+          "Interpret parameters of the normal model.",
+        ],
+        orderIndex: 2,
+      },
+    ],
+  });
+
+  await prisma.libraryResource.createMany({
+    data: [
+      {
+        title: "Working Memory Cheat Sheet",
+        kind: "Study Guide",
+        summary:
+          "One-page overview of the phonological loop, visuospatial sketchpad, episodic buffer, and central executive.",
+        durationMinutes: 12,
+        courseName: "Cognitive Psychology 101",
+        tags: ["memory", "Baddeley", "exam prep"],
+        orderIndex: 0,
+      },
+      {
+        title: "Classical vs Operant Conditioning",
+        kind: "Reading",
+        summary:
+          "Contrasts extinction, spontaneous recovery, and reinforcement schedules with applied examples.",
+        durationMinutes: 25,
+        courseName: "Cognitive Psychology 101",
+        tags: ["conditioning", "learning"],
+        orderIndex: 1,
+      },
+      {
+        title: "Flashcards: Neuroplasticity Keywords",
+        kind: "Flashcards",
+        summary:
+          "Drill core vocabulary—synaptic pruning, critical periods, experience-dependent plasticity.",
+        durationMinutes: 10,
+        courseName: "Cognitive Psychology 101",
+        tags: ["flashcards", "neuroscience"],
+        orderIndex: 2,
+      },
+      {
+        title: "Five Points Navigator",
+        kind: "Study Guide",
+        summary:
+          "Diagram pilotis, free plan, free façade, ribbon window, and roof garden with quick checks.",
+        durationMinutes: 15,
+        courseName: "Advanced Architecture Seminar",
+        tags: ["Le Corbusier", "modernism"],
+        orderIndex: 3,
+      },
+      {
+        title: "Structural Frames & Open Plans",
+        kind: "Video",
+        summary:
+          "Short walkthrough of how beam–column grids replace bearing walls in contemporary frames.",
+        durationMinutes: 18,
+        courseName: "Advanced Architecture Seminar",
+        tags: ["structure", "spatial planning"],
+        orderIndex: 4,
+      },
+      {
+        title: "Probability Patterns Playbook",
+        kind: "Study Guide",
+        summary:
+          "Decision tree for choosing binomial vs Poisson vs normal approximations.",
+        durationMinutes: 14,
+        courseName: "Introduction to Statistics",
+        tags: ["probability", "distributions"],
+        orderIndex: 5,
+      },
+      {
+        title: "Distribution Zoo Poster",
+        kind: "Reading",
+        summary:
+          "Visual reference for shapes, supports, and canonical parameters of common families.",
+        durationMinutes: 20,
+        courseName: "Introduction to Statistics",
+        tags: ["reference", "visual"],
+        orderIndex: 6,
+      },
+      {
+        title: "Exam Whisperer: Timed Practice Habits",
+        kind: "Guide",
+        summary:
+          "Cross-cutting strategies for navigators, confidence ratings, and flagging—works with any ScholarMind quiz.",
+        durationMinutes: 8,
+        courseName: null,
+        tags: ["study skills", "HCI"],
+        orderIndex: 7,
+      },
+    ],
+  });
 
   const cogPsych = await prisma.quiz.create({
     data: {

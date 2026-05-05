@@ -11,6 +11,54 @@ function stripCorrect(options: { id: string; label: string; text: string }[]) {
   return options.map((o) => ({ id: o.id, label: o.label, text: o.text }));
 }
 
+router.get("/active", async (req, res) => {
+  const rows = await prisma.quizAttempt.findMany({
+    where: { userId: req.userId!, submittedAt: null },
+    orderBy: { startedAt: "desc" },
+    include: {
+      quiz: { include: { _count: { select: { questions: true } } } },
+      answers: { select: { optionId: true } },
+    },
+  });
+  res.json({
+    items: rows.map((a) => ({
+      attemptId: a.id,
+      quizId: a.quizId,
+      title: a.quiz.title,
+      courseName: a.quiz.courseName,
+      moduleSummary: a.quiz.moduleSummary,
+      startedAt: a.startedAt,
+      estimatedMinutes: a.quiz.estimatedMinutes,
+      difficulty: a.quiz.difficulty,
+      questionCount: a.quiz._count.questions,
+      answeredCount: a.answers.filter((x) => x.optionId != null).length,
+    })),
+  });
+});
+
+router.get("/history", async (req, res) => {
+  const rows = await prisma.quizAttempt.findMany({
+    where: { userId: req.userId!, submittedAt: { not: null } },
+    orderBy: { submittedAt: "desc" },
+    take: 100,
+    include: { quiz: true },
+  });
+  res.json({
+    items: rows.map((a) => ({
+      attemptId: a.id,
+      quizId: a.quizId,
+      title: a.quiz.title,
+      courseName: a.quiz.courseName,
+      submittedAt: a.submittedAt,
+      score: a.score,
+      maxScore: a.maxScore,
+      percent:
+        a.maxScore > 0 ? Math.round((a.score / a.maxScore) * 100) : 0,
+      timeSeconds: a.timeSeconds,
+    })),
+  });
+});
+
 router.post("/", async (req, res) => {
   const schema = z.object({ quizId: z.string().uuid() });
   const parsed = schema.safeParse(req.body);

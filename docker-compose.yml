@@ -7,8 +7,9 @@ services:
       POSTGRES_USER: scholarmind
       POSTGRES_PASSWORD: scholarmind_secret
       POSTGRES_DB: scholarmind
+    # Host 5433 avoids clashing with a local PostgreSQL install on 5432 (common on Windows).
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - scholarmind_pgdata:/var/lib/postgresql/data
     healthcheck:

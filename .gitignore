@@ -2,6 +2,5 @@ node_modules/
 dist/
 backend/dist/
 frontend/dist/
-.env
 *.log
 .DS_Store

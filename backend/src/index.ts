@@ -4,6 +4,8 @@ import cors from "cors";
 import authRoutes from "./routes/auth.js";
 import quizRoutes from "./routes/quizzes.js";
 import attemptRoutes from "./routes/attempts.js";
+import courseRoutes from "./routes/courses.js";
+import libraryRoutes from "./routes/library.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
@@ -23,6 +25,8 @@ app.get("/health", (_req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/quizzes", quizRoutes);
 app.use("/api/attempts", attemptRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/library", libraryRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Not found" });

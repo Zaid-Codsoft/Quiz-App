@@ -27,9 +27,9 @@ The API hides correct answers until an attempt is submitted.
    docker compose up -d
    ```
 
-   Default connection matches `backend/.env.example`:
+   The container maps Postgres to host port **5433** (not 5432) so it does not collide with a separate PostgreSQL install on Windows. Default `DATABASE_URL` matches `backend/.env.example`:
 
-   `postgresql://scholarmind:scholarmind_secret@localhost:5432/scholarmind`
+   `postgresql://scholarmind:scholarmind_secret@localhost:5433/scholarmind`
 
 2. **Backend**
 
@@ -41,6 +41,8 @@ The API hides correct answers until an attempt is submitted.
    npx prisma db seed
    npm run dev
    ```
+
+   Seeded content includes **Courses** (catalog text aligned to each quiz track), **Library** items (study guides, readings, flashcards), and quizzes as before. After pulling updates, run **`migrate deploy`** again so new tables (`Course`, `LibraryResource`) exist.
 
    API: `http://localhost:4000` — health check: `GET /health`
 

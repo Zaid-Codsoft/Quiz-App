@@ -4,6 +4,11 @@ import type { ReactNode } from "react";
 const navLink =
   "rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-white/80 data-[active]:bg-white data-[active]:shadow-sm data-[active]:text-teal-800";
 
+const sidebarClass = (active: boolean) =>
+  `rounded-lg px-3 py-2 text-sm ${
+    active ? "bg-teal-50 font-semibold text-teal-900" : "text-slate-700 hover:bg-slate-50"
+  }`;
+
 export function AppShell({
   title,
   eyebrow,
@@ -15,7 +20,7 @@ export function AppShell({
   title: string;
   eyebrow?: string;
   subtitle?: string;
-  sidebarActive: "dashboard" | "quiz" | "history";
+  sidebarActive: "dashboard" | "courses" | "library" | "quiz" | "history";
   children: ReactNode;
   rightSlot?: ReactNode;
 }) {
@@ -35,15 +40,32 @@ export function AppShell({
             <NavLink to="/" className={navLink} end>
               Dashboard
             </NavLink>
-            <span className="cursor-not-allowed rounded-lg px-3 py-2 text-sm text-slate-400">
+            <NavLink to="/courses" className={navLink}>
               Courses
-            </span>
-            <span className="cursor-not-allowed rounded-lg px-3 py-2 text-sm text-slate-400">
+            </NavLink>
+            <NavLink to="/library" className={navLink}>
               Library
-            </span>
+            </NavLink>
           </nav>
           {rightSlot}
         </div>
+        <nav className="mx-auto flex max-w-6xl flex-wrap gap-2 border-t border-slate-100 bg-white/95 px-4 py-2 sm:hidden lg:px-6">
+          <NavLink to="/" className={navLink} end>
+            Dashboard
+          </NavLink>
+          <NavLink to="/courses" className={navLink}>
+            Courses
+          </NavLink>
+          <NavLink to="/library" className={navLink}>
+            Library
+          </NavLink>
+          <NavLink to="/active" className={navLink}>
+            Active
+          </NavLink>
+          <NavLink to="/history" className={navLink}>
+            History
+          </NavLink>
+        </nav>
       </header>
 
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[220px_1fr] lg:px-6">
@@ -53,19 +75,21 @@ export function AppShell({
               Navigate
             </p>
             <nav className="flex flex-col gap-1">
-              <NavLink
-                to="/"
-                className={`rounded-lg px-3 py-2 text-sm ${sidebarActive === "dashboard" ? "bg-teal-50 font-semibold text-teal-900" : "text-slate-700 hover:bg-slate-50"}`}
-                end
-              >
+              <NavLink to="/" end className={() => sidebarClass(sidebarActive === "dashboard")}>
                 Dashboard
               </NavLink>
-              <span
-                className={`rounded-lg px-3 py-2 text-sm ${sidebarActive === "quiz" ? "bg-teal-50 font-semibold text-teal-900" : "text-slate-600"}`}
-              >
+              <NavLink to="/courses" className={() => sidebarClass(sidebarActive === "courses")}>
+                Courses
+              </NavLink>
+              <NavLink to="/library" className={() => sidebarClass(sidebarActive === "library")}>
+                Library
+              </NavLink>
+              <NavLink to="/active" className={() => sidebarClass(sidebarActive === "quiz")}>
                 Active Quiz
-              </span>
-              <span className="rounded-lg px-3 py-2 text-sm text-slate-400">History</span>
+              </NavLink>
+              <NavLink to="/history" className={() => sidebarClass(sidebarActive === "history")}>
+                History
+              </NavLink>
             </nav>
             <div className="mt-6 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
               <p className="font-semibold text-slate-800">Study Mode</p>

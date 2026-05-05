@@ -25,6 +25,27 @@ model User {
   attempts     QuizAttempt[]
 }
 
+model Course {
+  id          String @id @default(uuid())
+  slug        String @unique
+  name        String @unique
+  tagline     String?
+  description String
+  outcomes    Json
+  orderIndex  Int    @default(0)
+}
+
+model LibraryResource {
+  id              String  @id @default(uuid())
+  title           String
+  kind            String
+  summary         String
+  durationMinutes Int?    @map("duration_minutes")
+  courseName      String? @map("course_name")
+  tags            Json?
+  orderIndex      Int     @default(0) @map("order_index")
+}
+
 model Quiz {
   id               String        @id @default(uuid())
   title            String
