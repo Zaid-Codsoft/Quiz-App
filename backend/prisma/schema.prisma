@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Confidence {
+  GUESSING
+  UNSURE
+  FAIRLY_SURE
+  VERY_CONFIDENT
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  name         String
+  streakDays   Int           @default(0) @map("streak_days")
+  lastActiveAt DateTime?     @map("last_active_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  attempts     QuizAttempt[]
+}
+
+model Quiz {
+  id               String        @id @default(uuid())
+  title            String
+  courseName       String        @map("course_name")
+  moduleSummary    String?       @map("module_summary")
+  estimatedMinutes Int           @map("estimated_minutes")
+  difficulty       String
+  questions        Question[]
+  attempts         QuizAttempt[]
+}
+
+model Question {
+  id          String           @id @default(uuid())
+  quizId      String           @map("quiz_id")
+  quiz        Quiz             @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  orderIndex  Int              @map("order_index")
+  text        String
+  hint        String?
+  explanation String?
+  options     QuestionOption[]
+  answers     AttemptAnswer[]
+}
+
+model QuestionOption {
+  id         String   @id @default(uuid())
+  questionId String   @map("question_id")
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  label      String
+  text       String
+  isCorrect  Boolean  @map("is_correct")
+}
+
+model QuizAttempt {
+  id          String          @id @default(uuid())
+  userId      String          @map("user_id")
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quizId      String          @map("quiz_id")
+  quiz        Quiz            @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  startedAt   DateTime        @default(now()) @map("started_at")
+  submittedAt DateTime?       @map("submitted_at")
+  score       Int             @default(0)
+  maxScore    Int             @map("max_score")
+  timeSeconds Int?            @map("time_seconds")
+  answers     AttemptAnswer[]
+}
+
+model AttemptAnswer {
+  id         String     @id @default(uuid())
+  attemptId  String     @map("attempt_id")
+  attempt    QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId String     @map("question_id")
+  question   Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  optionId   String?    @map("option_id")
+  confidence Confidence?
+  flagged    Boolean    @default(false)
+
+  @@unique([attemptId, questionId])
+}
